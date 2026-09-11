@@ -72,6 +72,26 @@ public class PlayerController : MonoBehaviour
             LevelMaintain.levelNumber += 1;
             SceneManager.LoadScene(LevelMaintain.levelNumber);
         }
+        if (collision.gameObject.CompareTag("Boost"))
+        {
+            if (speed != 0)
+            {
+                speed = 20;
+            }
+        }
+        if (collision.gameObject.CompareTag("Slow"))
+        {
+            if (speed != 0)
+            {
+                speed = 4;
+            } 
+           
+        }
+        if (!collision.gameObject.CompareTag("Boost") && !collision.gameObject.CompareTag("Slow"))
+        {
+            speed = 10;
+        }
+
     }
    
     IEnumerator ToNextLevel()
