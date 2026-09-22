@@ -93,11 +93,23 @@ public class PlayerController : MonoBehaviour
         }
 
     }
-   
+
     IEnumerator ToNextLevel()
     {
+        
         yield return new WaitForSeconds(2);
-        SceneManager.LoadScene(LevelMaintain.levelNumber);
+        int next = LevelMaintain.levelNumber;
+
+        if (next < SceneManager.sceneCountInBuildSettings)
+        {
+            SceneManager.LoadScene(next);
+
+        }
+        else
+        {
+            SceneManager.LoadScene(0);
+        }
+
 
     }
 }
